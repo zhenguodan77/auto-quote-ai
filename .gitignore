@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+uploads/
+exports/
+*.xlsx
+*.xls
+*.csv
+*.egg-info/
+!.gitkeep
+!examples/*.csv
+!src/auto_quote_ai/static/demo.csv

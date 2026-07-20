@@ -1,0 +1,24 @@
+[project]
+name = "auto-quote-ai"
+version = "0.1.0"
+description = "Open-source AI-assisted quotation formula analyzer and verifier."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Auto Quote AI Contributors" }]
+dependencies = [
+  "fastapi>=0.111",
+  "uvicorn[standard]>=0.30",
+  "pandas>=2.2",
+  "openpyxl>=3.1",
+  "python-multipart>=0.0.9",
+  "pydantic>=2.7"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2", "httpx>=0.27"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+

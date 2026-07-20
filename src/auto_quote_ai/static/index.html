@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Auto Quote AI</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <aside class="sidebar">
+        <div>
+          <p class="eyebrow">开源自动报价系统</p>
+          <h1>Auto Quote AI</h1>
+        </div>
+        <label class="upload" for="file">
+          <span>上传 CSV / Excel</span>
+          <input id="file" type="file" accept=".csv,.xlsx,.xls" />
+        </label>
+        <button id="demo">使用示例数据</button>
+        <div class="status" id="status">等待上传历史报价数据</div>
+      </aside>
+
+      <section class="workspace">
+        <div class="metrics">
+          <article><span>样本行数</span><strong id="rows">-</strong></article>
+          <article><span>公式置信度</span><strong id="confidence">-</strong></article>
+          <article><span>验证误差</span><strong id="mape">-</strong></article>
+          <article><span>需复核</span><strong id="review">-</strong></article>
+        </div>
+
+        <section class="panel">
+          <div class="panel-title">
+            <h2>自动推断公式</h2>
+            <button id="copy">复制公式</button>
+          </div>
+          <pre id="formula">上传包含产品名称、规格、数量、历史单价的数据后，这里会生成报价公式。</pre>
+        </section>
+
+        <section class="grid">
+          <div class="panel">
+            <h2>字段识别</h2>
+            <dl id="mapping"></dl>
+          </div>
+          <div class="panel">
+            <h2>改进建议</h2>
+            <ul id="suggestions"></ul>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>验证结果</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>行</th>
+                  <th>产品</th>
+                  <th>预测单价</th>
+                  <th>数量</th>
+                  <th>预测金额</th>
+                  <th>误差</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody id="lines"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
